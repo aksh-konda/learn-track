@@ -1,5 +1,7 @@
 package com.airtribe.learntrack.entity;
 
+import com.airtribe.learntrack.constants.AppConstants;
+
 public class Course {
     private int id;
     private String courseName;
@@ -20,7 +22,7 @@ public class Course {
     public Course(int id, String courseName, int durationInWeeks) {
         this.id = id;
         this.courseName = courseName;
-        this.description = "";
+        this.description = AppConstants.EMPTY_STRING;
         this.durationInWeeks = durationInWeeks;
         this.active = true;
     }

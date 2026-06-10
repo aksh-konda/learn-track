@@ -1,5 +1,7 @@
 package com.airtribe.learntrack;
 
+import com.airtribe.learntrack.constants.AppConstants;
+import com.airtribe.learntrack.constants.MenuOptions;
 import com.airtribe.learntrack.entity.Course;
 import com.airtribe.learntrack.entity.Enrollment;
 import com.airtribe.learntrack.entity.Student;
@@ -30,21 +32,21 @@ public class Main {
             try {
                 int choice = getUserChoice();
                 switch (choice) {
-                    case 1:
+                    case MenuOptions.MAIN_STUDENT_MANAGEMENT:
                         runStudentManagementMenu();
                         break;
-                    case 2:
+                    case MenuOptions.MAIN_COURSE_MANAGEMENT:
                         runCourseManagementMenu();
                         break;
-                    case 3:
+                    case MenuOptions.MAIN_ENROLLMENT_MANAGEMENT:
                         runEnrollmentManagementMenu();
                         break;
-                    case 4:
-                        printSuccess("Thank you for using LearnTrack. Goodbye!");
+                    case MenuOptions.MAIN_EXIT:
+                        printSuccess(AppConstants.GOODBYE_MESSAGE);
                         running = false;
                         break;
                     default:
-                        printError("Invalid option. Please select a valid menu option.");
+                        printError(AppConstants.INVALID_OPTION_MESSAGE);
                 }
             } catch (InvalidInputException e) {
                 printError("Invalid input. " + e.getMessage());
@@ -55,7 +57,7 @@ public class Main {
     private static void runStudentManagementMenu() {
         boolean inStudentMenu = true;
         while (inStudentMenu) {
-            printSection("Student Management");
+            printSection(AppConstants.STUDENT_SECTION);
             System.out.println("1. Add new student");
             System.out.println("2. View all students");
             System.out.println("3. Search by ID");
@@ -67,40 +69,40 @@ public class Main {
             try {
                 int choice = getUserChoice();
                 switch (choice) {
-                    case 1:
+                    case MenuOptions.STUDENT_ADD:
                         addStudentFlow();
                         break;
-                    case 2:
+                    case MenuOptions.STUDENT_VIEW_ALL:
                         printStudentList(studentService.listAllStudents());
                         break;
-                    case 3:
-                        printSection("Search Student");
+                    case MenuOptions.STUDENT_SEARCH_BY_ID:
+                        printSection(AppConstants.SEARCH_STUDENT_SECTION);
                         Student student = studentService.findStudentById(promptForInt("Enter student ID: "));
                         System.out.println(student);
                         break;
-                    case 4:
+                    case MenuOptions.STUDENT_UPDATE:
                         updateStudentFlow();
                         break;
-                    case 5:
+                    case MenuOptions.STUDENT_DEACTIVATE:
                         studentService.deactivateStudent(promptForInt("Enter student ID to deactivate: "));
                         printSuccess("Student deactivated successfully.");
                         break;
-                    case 6:
+                    case MenuOptions.STUDENT_ACTIVATE:
                         studentService.activateStudent(promptForInt("Enter student ID to activate: "));
                         printSuccess("Student activated successfully.");
                         break;
-                    case 7:
+                    case MenuOptions.STUDENT_BACK:
                         inStudentMenu = false;
                         break;
                     default:
-                        printError("Invalid option. Please select a valid menu option.");
+                        printError(AppConstants.INVALID_OPTION_MESSAGE);
                 }
             } catch (EntityNotFoundException e) {
                 printError("Entity not found. " + e.getMessage());
             } catch (InvalidInputException e) {
                 printError("Invalid input. " + e.getMessage());
             } catch (NumberFormatException e) {
-                printError("Invalid number format. Please enter a valid integer.");
+                printError(AppConstants.INVALID_NUMBER_MESSAGE);
             }
         }
     }
@@ -108,7 +110,7 @@ public class Main {
     private static void runCourseManagementMenu() {
         boolean inCourseMenu = true;
         while (inCourseMenu) {
-            printSection("Course Management");
+            printSection(AppConstants.COURSE_SECTION);
             System.out.println("1. Add new course");
             System.out.println("2. View all courses");
             System.out.println("3. Search by ID");
@@ -120,40 +122,40 @@ public class Main {
             try {
                 int choice = getUserChoice();
                 switch (choice) {
-                    case 1:
+                    case MenuOptions.COURSE_ADD:
                         addCourseFlow();
                         break;
-                    case 2:
+                    case MenuOptions.COURSE_VIEW_ALL:
                         printCourseList(courseService.listAllCourses());
                         break;
-                    case 3:
-                        printSection("Search Course");
+                    case MenuOptions.COURSE_SEARCH_BY_ID:
+                        printSection(AppConstants.SEARCH_COURSE_SECTION);
                         Course course = courseService.findCourseById(promptForInt("Enter course ID: "));
                         System.out.println(course);
                         break;
-                    case 4:
+                    case MenuOptions.COURSE_UPDATE:
                         updateCourseFlow();
                         break;
-                    case 5:
+                    case MenuOptions.COURSE_DEACTIVATE:
                         courseService.deactivateCourse(promptForInt("Enter course ID to deactivate: "));
                         printSuccess("Course deactivated successfully.");
                         break;
-                    case 6:
+                    case MenuOptions.COURSE_ACTIVATE:
                         courseService.activateCourse(promptForInt("Enter course ID to activate: "));
                         printSuccess("Course activated successfully.");
                         break;
-                    case 7:
+                    case MenuOptions.COURSE_BACK:
                         inCourseMenu = false;
                         break;
                     default:
-                        printError("Invalid option. Please select a valid menu option.");
+                        printError(AppConstants.INVALID_OPTION_MESSAGE);
                 }
             } catch (EntityNotFoundException e) {
                 printError("Entity not found. " + e.getMessage());
             } catch (InvalidInputException e) {
                 printError("Invalid input. " + e.getMessage());
             } catch (NumberFormatException e) {
-                printError("Invalid number format. Please enter a valid integer.");
+                printError(AppConstants.INVALID_NUMBER_MESSAGE);
             }
         }
     }
@@ -161,7 +163,7 @@ public class Main {
     private static void runEnrollmentManagementMenu() {
         boolean inEnrollmentMenu = true;
         while (inEnrollmentMenu) {
-            printSection("Enrollment Management");
+            printSection(AppConstants.ENROLLMENT_SECTION);
             System.out.println("1. Enroll student");
             System.out.println("2. View enrollments by student");
             System.out.println("3. View all enrollments");
@@ -172,42 +174,42 @@ public class Main {
             try {
                 int choice = getUserChoice();
                 switch (choice) {
-                    case 1:
+                    case MenuOptions.ENROLLMENT_ADD:
                         enrollStudentFlow();
                         break;
-                    case 2:
+                    case MenuOptions.ENROLLMENT_VIEW_BY_STUDENT:
                         int studentId = promptForInt("Enter student ID: ");
                         printEnrollmentList(enrollmentService.listEnrollmentsByStudent(studentId));
                         break;
-                    case 3:
+                    case MenuOptions.ENROLLMENT_VIEW_ALL:
                         printEnrollmentList(enrollmentService.getAllEnrollments());
                         break;
-                    case 4:
+                    case MenuOptions.ENROLLMENT_MARK_COMPLETED:
                         enrollmentService.markEnrollmentCompleted(promptForInt("Enter enrollment ID to mark completed: "));
                         printSuccess("Enrollment marked as completed.");
                         break;
-                    case 5:
+                    case MenuOptions.ENROLLMENT_MARK_CANCELLED:
                         enrollmentService.markEnrollmentCancelled(promptForInt("Enter enrollment ID to mark cancelled: "));
                         printSuccess("Enrollment marked as cancelled.");
                         break;
-                    case 6:
+                    case MenuOptions.ENROLLMENT_BACK:
                         inEnrollmentMenu = false;
                         break;
                     default:
-                        printError("Invalid option. Please select a valid menu option.");
+                        printError(AppConstants.INVALID_OPTION_MESSAGE);
                 }
             } catch (EntityNotFoundException e) {
                 printError("Entity not found. " + e.getMessage());
             } catch (InvalidInputException e) {
                 printError("Invalid input. " + e.getMessage());
             } catch (NumberFormatException e) {
-                printError("Invalid number format. Please enter a valid integer.");
+                printError(AppConstants.INVALID_NUMBER_MESSAGE);
             }
         }
     }
 
     private static void printMainMenu() {
-        printSection("LearnTrack Management System");
+        printSection(AppConstants.APP_TITLE);
         System.out.println("1. Student Management");
         System.out.println("2. Course Management");
         System.out.println("3. Enrollment Management");
@@ -219,7 +221,7 @@ public class Main {
     }
 
     private static void addStudentFlow() {
-        printSection("Add Student");
+        printSection(AppConstants.ADD_STUDENT_SECTION);
         Student student = studentService.addStudent(
                 promptForText("First name: "),
                 promptForText("Last name: "),
@@ -230,7 +232,7 @@ public class Main {
     }
 
     private static void updateStudentFlow() {
-        printSection("Update Student");
+        printSection(AppConstants.UPDATE_STUDENT_SECTION);
         int studentId = promptForInt("Enter student ID to update: ");
         Student existingStudent = studentService.findStudentById(studentId);
         System.out.println("Current details: " + existingStudent);
@@ -246,7 +248,7 @@ public class Main {
     }
 
     private static void addCourseFlow() {
-        printSection("Add Course");
+        printSection(AppConstants.ADD_COURSE_SECTION);
         Course course = courseService.addCourse(
                 promptForText("Course name: "),
                 promptForOptionalText("Description: "),
@@ -256,7 +258,7 @@ public class Main {
     }
 
     private static void updateCourseFlow() {
-        printSection("Update Course");
+        printSection(AppConstants.UPDATE_COURSE_SECTION);
         int courseId = promptForInt("Enter course ID to update: ");
         Course existingCourse = courseService.findCourseById(courseId);
         System.out.println("Current details: " + existingCourse);
@@ -271,7 +273,7 @@ public class Main {
     }
 
     private static void enrollStudentFlow() {
-        printSection("Enroll Student");
+        printSection(AppConstants.ENROLL_STUDENT_SECTION);
         Enrollment enrollment = enrollmentService.enrollStudent(
                 promptForInt("Enter student ID: "),
                 promptForInt("Enter course ID: "),
@@ -281,7 +283,7 @@ public class Main {
     }
 
     private static void printStudentList(ArrayList<Student> students) {
-        printSection("Students");
+        printSection(AppConstants.STUDENTS_SECTION);
         if (students.isEmpty()) {
             System.out.println("No students found.");
             return;
@@ -301,7 +303,7 @@ public class Main {
     }
 
     private static void printCourseList(ArrayList<Course> courses) {
-        printSection("Courses");
+        printSection(AppConstants.COURSES_SECTION);
         if (courses.isEmpty()) {
             System.out.println("No courses found.");
             return;
@@ -321,7 +323,7 @@ public class Main {
     }
 
     private static void printEnrollmentList(ArrayList<Enrollment> enrollments) {
-        printSection("Enrollments");
+        printSection(AppConstants.ENROLLMENTS_SECTION);
         if (enrollments.isEmpty()) {
             System.out.println("No enrollments found.");
             return;
@@ -341,16 +343,16 @@ public class Main {
     }
 
     private static void printSuccess(String message) {
-        System.out.println("Success: " + message);
+        System.out.println(AppConstants.SUCCESS_PREFIX + message);
     }
 
     private static void printError(String message) {
-        System.out.println("Error: " + message);
+        System.out.println(AppConstants.ERROR_PREFIX + message);
     }
 
     private static void printSection(String title) {
         System.out.println();
-        System.out.println("=== " + title + " ===");
+        System.out.println(AppConstants.SECTION_BORDER_PREFIX + title + AppConstants.SECTION_BORDER_SUFFIX);
     }
 
     private static String promptForText(String prompt) {

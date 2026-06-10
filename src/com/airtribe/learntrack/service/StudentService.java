@@ -1,5 +1,6 @@
 package com.airtribe.learntrack.service;
 
+import com.airtribe.learntrack.constants.AppConstants;
 import com.airtribe.learntrack.entity.Student;
 import com.airtribe.learntrack.exception.InvalidInputException;
 import com.airtribe.learntrack.repository.StudentRepository;
@@ -11,14 +12,14 @@ public class StudentService {
     private StudentRepository repository = new StudentRepository();
 
     public Student addStudent(String firstName, String lastName, String batch) {
-        return addStudent(firstName, lastName, "", batch);
+        return addStudent(firstName, lastName, AppConstants.EMPTY_STRING, batch);
     }
 
     public Student addStudent(String firstName, String lastName, String email, String batch) {
         InputValidator.isNotEmpty(firstName);
         InputValidator.isNotEmpty(lastName);
         InputValidator.isNotEmpty(batch);
-        String normalizedEmail = email == null ? "" : email.trim();
+        String normalizedEmail = email == null ? AppConstants.EMPTY_STRING : email.trim();
 
         if (!InputValidator.isValidEmail(email)) {
             throw new InvalidInputException("Invalid email format. Email must contain '@' and '.'");
@@ -46,7 +47,7 @@ public class StudentService {
         InputValidator.isNotEmpty(firstName);
         InputValidator.isNotEmpty(lastName);
         InputValidator.isNotEmpty(batch);
-        String normalizedEmail = email == null ? "" : email.trim();
+        String normalizedEmail = email == null ? AppConstants.EMPTY_STRING : email.trim();
 
         if (!InputValidator.isValidEmail(email)) {
             throw new InvalidInputException("Invalid email format. Email must contain '@' and '.'");

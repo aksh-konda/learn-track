@@ -1,5 +1,6 @@
 package com.airtribe.learntrack.service;
 
+import com.airtribe.learntrack.constants.AppConstants;
 import com.airtribe.learntrack.entity.Course;
 import com.airtribe.learntrack.exception.InvalidInputException;
 import com.airtribe.learntrack.repository.CourseRepository;
@@ -11,7 +12,7 @@ public class CourseService {
     private CourseRepository repository = new CourseRepository();
 
     public Course addCourse(String courseName, int durationInWeeks) {
-        return addCourse(courseName, "", durationInWeeks);
+        return addCourse(courseName, AppConstants.EMPTY_STRING, durationInWeeks);
     }
 
     public Course addCourse(String courseName, String description, int durationInWeeks) {
@@ -19,7 +20,7 @@ public class CourseService {
         if (durationInWeeks <= 0) {
             throw new InvalidInputException("Duration in weeks must be greater than 0.");
         }
-        String normalizedDescription = description == null ? "" : description.trim();
+        String normalizedDescription = description == null ? AppConstants.EMPTY_STRING : description.trim();
 
         int id = IdGenerator.getNextCourseId();
         Course course = new Course(id, courseName.trim(), normalizedDescription, durationInWeeks, true);
@@ -40,7 +41,7 @@ public class CourseService {
         if (durationInWeeks <= 0) {
             throw new InvalidInputException("Duration in weeks must be greater than 0.");
         }
-        String normalizedDescription = description == null ? "" : description.trim();
+        String normalizedDescription = description == null ? AppConstants.EMPTY_STRING : description.trim();
 
         Course course = repository.findById(courseId);
         course.setCourseName(courseName.trim());

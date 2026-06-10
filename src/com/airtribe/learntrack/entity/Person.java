@@ -1,5 +1,7 @@
 package com.airtribe.learntrack.entity;
 
+import com.airtribe.learntrack.constants.AppConstants;
+
 public class Person {
     private int id;
     private String firstName;
@@ -46,7 +48,7 @@ public class Person {
     }
 
     public String getDisplayName() {
-        return firstName + " " + lastName;
+        return firstName + AppConstants.SPACE + lastName;
     }
 
     @Override
